@@ -44,20 +44,6 @@ Step 5 must run twice: `06b` writes the per-species diversity scale that spans b
 step 5 needs it to put present and future on the same axis. On a first run step 5 bootstraps from
 the present-day range and says so in its output.
 
-## Two definitions to know
-
-**Climate exposure is the projected *change*** in climate parameters (historical baseline →
-SSP5-8.5 2081–2100), not their value in any single time slice. Defined once in `climate_delta.py`
-as a weighted sum of marine (63%) and terrestrial (30%) change components, evaluated per GCM.
-
-**Diversity is normalized within each species** — min–max against that species' own predicted
-values — so a population scores as low-diversity relative to its conspecifics, not against a
-pooled cross-species reference.
-
-Vulnerability = (1 − within-species diversity) × total stress + 0.3σ, where
-total stress = 0.75 × climate exposure + 0.25 × land-use pressure (`LULC_WEIGHT` in step 5).
-Populations outside NLCD coverage fall back to climate-only stress and are flagged by
-`lulc_available`.
 
 ## Models
 
