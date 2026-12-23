@@ -1,0 +1,31 @@
+Using device: mps
+461 records, 16 species (8 He, 8 pi)
+
+Fold 1/5: 12 train / 4 held out: Kelletia kelletii, Panulirus interrup, Neotrypaea califor, Lottia scabra
+  WithinSpecies: 12 species groups
+  MixedContext: 12 CA species, 371 global families available
+   cumulative 87 predictions, 416s
+
+Fold 2/5: 12 train / 4 held out: Pelvetiopsis limit, Macrocystis pyrife, Tetraclita rubesce, Lottia austrodigit
+  WithinSpecies: 12 species groups
+  MixedContext: 12 CA species, 371 global families available
+   cumulative 209 predictions, 819s
+
+Fold 3/5: 12 train / 4 held out: Eucyclogobius newb, Zostera marina, Emerita analoga, Silvetia compressa
+  WithinSpecies: 12 species groups
+  MixedContext: 12 CA species, 371 global families available
+   cumulative 390 predictions, 1195s
+
+Fold 4/5: 14 train / 2 held out: Zostera pacifica, Nucella emarginata
+  WithinSpecies: 14 species groups
+  MixedContext: 14 CA species, 371 global families available
+   cumulative 417 predictions, 1595s
+
+Fold 5/5: 14 train / 2 held out: Lottia gigantea, Pollicipes polymer
+  WithinSpecies: 14 species groups
+  MixedContext: 14 CA species, 371 global families available
+   cumulative 461 predictions, 2000s
+
+Saved 461 predictions -> comparison/data/anp_california16_predictions.csv
+   He: n=257 species=8 RMSE=0.1447 R2=+0.525
+   pi: n=204 species=8 RMSE=0.0106 R2=-0.001

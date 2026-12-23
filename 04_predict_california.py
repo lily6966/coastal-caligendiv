@@ -225,15 +225,18 @@ def main():
     # ── Figure 1: Coastal transects with uncertainty ──
     # Restrict each species' transect to its observed latitude range ± buffer
     LAT_BUFFER_DEG = 2.0
-    top_species = species_info.head(9)
-    fig, axes = plt.subplots(3, 3, figsize=(18, 16))
+    top_species = species_info
+    n_sp = len(top_species)
+    ncol = 4
+    nrow = int(np.ceil(n_sp / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(5.5 * ncol, 5.0 * nrow))
     fig.suptitle("Predicted Genetic Diversity Along California Coast (CNP with Uncertainty)",
-                 fontsize=14, y=0.98)
+                 fontsize=14, y=0.99)
 
     all_predictions = []
 
     for idx, (_, sp_row) in enumerate(top_species.iterrows()):
-        ax = axes[idx // 3, idx % 3]
+        ax = axes.flat[idx]
         sp = sp_row["species"]
         mt = sp_row["metric_type"]
 
@@ -270,7 +273,6 @@ def main():
         ax.set_title(f"{sp}\n({mt}, n={len(obs)})", fontsize=9)
         ax.set_xlabel("Latitude")
         ax.set_ylabel(f"{'He' if mt == 'He' else 'π'}")
-        ax.legend(fontsize=7, loc="best")
         ax.grid(True, alpha=0.3)
 
         for i in range(len(coast_lats)):
@@ -282,7 +284,13 @@ def main():
                 "in_range": bool(in_range[i]),
             })
 
-    plt.tight_layout()
+    for j in range(n_sp, nrow * ncol):      # hide any unused panels
+        axes.flat[j].axis("off")
+    # single shared legend for the whole figure (per-panel legends are redundant)
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(labels),
+               fontsize=11, frameon=True, bbox_to_anchor=(0.5, -0.01))
+    plt.tight_layout(rect=[0, 0.03, 1, 1])
     for _ext, _kw in (("pdf", {}), ("png", {"dpi": 160})):
         plt.savefig(FIG_DIR / f"coastal_transects.{_ext}", bbox_inches="tight", **_kw)
     plt.close()

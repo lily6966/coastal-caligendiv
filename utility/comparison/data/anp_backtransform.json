@@ -1,0 +1,15 @@
+{
+  "cali": {
+    "He_mean": -0.4090773130817645,
+    "He_sd": 1.440837796309695,
+    "link": "logit",
+    "sigma_calibration_He": 1.5629088848361936
+  },
+  "nohurdle": {
+    "He_mean": 0.24298956646290046,
+    "He_sd": 1.1479596928057147,
+    "link": "logit",
+    "sigma_calibration_He": 1.400300028207289
+  },
+  "_note": "ANP back-transform constants, extracted from the ANP project's processor pickles so this folder needs no ANP code. He uses a logit link: raw = sigmoid(z * He_sd + He_mean)."
+}
